@@ -1,0 +1,22 @@
+Browser extension install
+=========================
+
+When Chrome asks you to "Load unpacked", select THIS folder:
+
+  extension/
+
+Full path example:
+
+  ~/projects/relay-http/extension
+
+Do NOT select the parent project folder — that folder is for the
+terminal CLI (package.json), not the browser extension (manifest.json).
+
+Steps:
+1. Open chrome://extensions
+2. Enable Developer mode
+3. Click "Load unpacked"
+4. Open your project folder
+5. Select the "extension" folder inside it
+
+The extension appears as **Relay** in your toolbar.

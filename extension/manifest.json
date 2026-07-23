@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Relay",
+  "version": "1.0.0",
+  "description": "Send HTTP requests from your browser with clear, structured responses.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Relay"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"]
+}

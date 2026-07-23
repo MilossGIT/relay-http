@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json

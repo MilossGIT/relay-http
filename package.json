@@ -1,0 +1,28 @@
+{
+  "name": "http-relay",
+  "version": "1.0.0",
+  "description": "Send HTTP requests from the terminal or browser with clear request/response output",
+  "type": "module",
+  "bin": {
+    "relay": "./src/cli.js"
+  },
+  "scripts": {
+    "relay": "node src/cli.js",
+    "req": "node src/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "http",
+    "cli",
+    "api",
+    "rest",
+    "relay"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0"
+  }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relay</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark">RL</span>
+        <div class="brand-text">
+          <h1>Relay</h1>
+          <p>HTTP client for quick API calls</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <form id="request-form" class="request-form">
+        <div class="url-row">
+          <select id="method" aria-label="HTTP method">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="DELETE">DELETE</option>
+            <option value="HEAD">HEAD</option>
+            <option value="OPTIONS">OPTIONS</option>
+          </select>
+          <input
+            id="url"
+            type="url"
+            placeholder="https://api.example.com/endpoint"
+            required
+            spellcheck="false"
+          />
+          <button type="submit" id="send-btn">Send</button>
+        </div>
+
+        <details class="panel" id="headers-panel" open>
+          <summary class="panel-title">
+            <span>Headers</span>
+            <span id="header-count" class="panel-count">0 headers</span>
+          </summary>
+          <div class="panel-body">
+            <div class="kv-columns">
+              <span>Name</span>
+              <span>Value</span>
+              <span></span>
+            </div>
+            <div id="headers-list" class="kv-list"></div>
+            <div class="panel-footer">
+              <button type="button" id="add-header" class="ghost-btn">
+                <span class="btn-icon">+</span>
+                <span>Add header</span>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="panel" id="body-panel">
+          <summary class="panel-title">
+            <span>Body</span>
+          </summary>
+          <div class="panel-body">
+            <label class="checkbox-row">
+              <input type="checkbox" id="json-mode" checked />
+              <span>Send as JSON (<code>application/json</code>)</span>
+            </label>
+            <textarea
+              id="body"
+              rows="6"
+              placeholder='{"key": "value"}'
+              spellcheck="false"
+            ></textarea>
+          </div>
+        </details>
+      </form>
+
+      <div id="error-box" class="error-box hidden"></div>
+
+      <section id="response-section" class="response-section hidden">
+        <div class="section-heading">
+          <h2>Response</h2>
+        </div>
+
+        <div class="response-meta">
+          <span id="status-badge" class="status-badge">200 OK</span>
+          <span id="time-badge" class="meta-badge">0 ms</span>
+          <span id="size-badge" class="meta-badge">0 B</span>
+        </div>
+
+        <details class="panel" open>
+          <summary class="panel-title">
+            <span>Response Headers</span>
+            <span id="response-header-count" class="panel-count"></span>
+          </summary>
+          <div class="panel-body flush">
+            <div id="response-headers" class="headers-table"></div>
+          </div>
+        </details>
+
+        <details class="panel" open>
+          <summary class="panel-title">
+            <span>Response Body</span>
+            <span id="content-type-label" class="panel-count"></span>
+          </summary>
+          <div class="panel-body flush">
+            <pre id="response-body" class="response-body"></pre>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
